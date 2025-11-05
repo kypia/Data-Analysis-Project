@@ -10,8 +10,8 @@ Ce projet utilise un environnement Conda pour garantir la reproductibilité.
 
 1.  **Cloner le Dépôt :**
     ```bash
-    git clone [https://github.com/votre_nom/ML-Project.git](https://github.com/votre_nom/ML-Project.git)
-    cd ML-Project
+    git clone [https://github.com/votre_nom/Data-Analysis-Project.git](https://github.com/votre_nom/Data-Analysis-Project.git)
+    cd Data-Analysis-Project
     ```
 
 2.  **Créer et Activer l'Environnement :**
