@@ -28,8 +28,8 @@ Ce projet utilise un environnement Conda pour garantir la reproductibilité.
 
 ## 📂 Structure du Projet
 
-* `data/ACP/WHR2024.csv`: Fichier CSV léger (suivi par Git)
-* `data/ANOVA/Elisa.csv`: Fichier CSV léger (suivi par Git)
+* `data/ACP/WHR2024.csv`: Fichier CSV léger (suivi par Git).
+* `data/ANOVA/Elisa.csv`: Fichier CSV léger (suivi par Git).
 * `docs/`: PDF des consignes.
 * `scripts/`: Scripts Python.
 * `notebooks/`: Notebooks Jupyter.
