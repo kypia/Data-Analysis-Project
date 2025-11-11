@@ -10,7 +10,8 @@ pays = data.pop("Country name") #On enlève la colonne "Country name" et on reto
 listePays = pays.values    #Représentation Numpy de cette Serie (liste des pays)
 #print(listePays)
 features = data.columns  #Labels des colonnes
-print(features)
+#print(features)
+
 X = data.values     #Représentation Numpy du DataFrame
 #print(matrice)
 
@@ -18,13 +19,14 @@ X = data.values     #Représentation Numpy du DataFrame
 t'avais raison bg"""
 
 std_X = StandardScaler().fit_transform(X) #On centre et on réduit nos données
+std_X = pd.DataFrame(std_X,columns=features)
+print(std_X.describe().round(3))
 
 """Problème : il y a des missing values, je ne sais pas si c'est intentionnel mais ça nique l'ACP.
 Il faudrait peut être rajouter des valeurs moyennes pour ne pas biaiser le truc car juste mettre 0 c'est ciao
 ou alors retirer ces pays."""
 
-#pca = PCA(n_components=2) #On appelle le constructeur de PCA pour conserver 2 PC
+pca = PCA(n_components=2) #On appelle le constructeur de PCA pour conserver 2 PC
 
-std_X = pd.DataFrame(std_X,columns=features)
-print(std_X.describe().round(3))
+
 
