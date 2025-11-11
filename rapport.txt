@@ -7,6 +7,5 @@ Les différents champs sont séparés par des virgules ex : countryName, ladderS
 - Il est nécessaire de réaliser une transformation aux données car dans l'état, il est impossible
 de manipuler mathématiquement le contenu du fichier. Nous devrons donc transformer ce fichier csv
 en une matrice en enlevant les virgules et en indexant les valeurs dans un tableau numpy.
-Ceci nous permettra ensuite de réaliser les opérations matricielles nécessaire à la Réduction
-des données.
-Il est également nécessaire de réduire la matrice obtenue (ACP) car
+
+Il est également nécessaire de réduire la matrice obtenue (ACP) car 
