@@ -51,6 +51,23 @@ plt.plot(range(1,len(pca1.explained_variance_)+1),
 plt.legend(loc='upper left')
 plt.show()
 
+# ---------------------------------------------------------------
+import seaborn as sns
+
+# Récupération des composantes (le mélange)
+loadings = pd.DataFrame(pca1.components_.T, 
+                        columns=[f'PC{i+1}' for i in range(len(features))], 
+                        index=features)
+
+plt.figure(figsize=(10, 8))
+# On affiche la heatmap. Plus la couleur est foncée, plus la variable pèse dans la composante.
+sns.heatmap(loadings, annot=True, cmap='RdBu', center=0, fmt=".2f")
+plt.title("Preuve du mélange : De quoi sont composées les barres ?")
+plt.xlabel("Les Composantes (Tes barres bleues)")
+plt.ylabel("Tes variables d'origine")
+plt.show()
+# ---------------------------------------------------------------
+
 #Affichage du nuage de points selon les 2 composantes principales
 
 Xpca2 = PCA(n_components=2).fit_transform(std_X)
