@@ -4,7 +4,6 @@ from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 from sklearn.impute import SimpleImputer
 import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
 import plotly.express as px
 
 data = pd.read_csv("data/ACP/WHR2024.csv") #Retourne un objet DataFrame sur lequel on peut appliquer des méthodes et piocher des attributs.
@@ -24,14 +23,7 @@ features = Xraw.columns  #Labels des colonnes
 X = Xraw.values     #Représentation Numpy du DataFrame
 #print(matrice)
 
-"""Note : Gemini a proposé le fait que les valeurs de score de bonheur et de limites inférieures et supérieures 
-sonrt superflues et que l'on doit garder les paramètres qui expliquent justement ces valeurs !!"""
-
-"""Problème : il y a des missing values, je ne sais pas si c'est intentionnel mais ça nique l'ACP.
-Il faudrait peut être rajouter des valeurs moyennes pour ne pas biaiser le truc car juste mettre 0 c'est ciao
-ou alors retirer ces pays."""
-
-"""Up : on utilise une méthode de scikitlearn pour combler les NaN, d'autres strat que la moyenne sont possibles"""
+""" on utilise une méthode de scikitlearn pour combler les NaN, d'autres strat que la moyenne sont possibles"""
 
 Ximp = SimpleImputer(missing_values=np.nan, strategy='mean').fit_transform(X) #On remplace les NaN par la moyenne de la colonne
 
@@ -58,8 +50,6 @@ plt.plot(range(1,len(pca1.explained_variance_)+1),
          label="Variance expliquée cumulée")
 plt.legend(loc='upper left')
 plt.show()
-
-"""Le plot n'affiche que 7 composantes sur les 11. Cela devrait peut-être répondre à la note de Gemini.."""
 
 #Affichage du nuage de points selon les 2 composantes principales
 
@@ -114,9 +104,9 @@ scatter3d = ax.scatter(Xpca3[:,0], Xpca3[:,1], Xpca3[:,2], c=data['Ladder score'
 
 ax.scatter(Xpca3[:,0],Xpca3[:,1],Xpca3[:,2],c=data['Ladder score'],cmap='Spectral')
 
-ax.set_xlabel('X label')
-ax.set_ylabel('Y label')
-ax.set_zlabel('Z label')
+ax.set_xlabel('PC1')
+ax.set_ylabel('PC2')
+ax.set_zlabel('PC3')
 
 plt.colorbar(scatter3d, label='Score de bonheur')
 plt.show()
