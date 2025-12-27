@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 import statsmodels.api as sm
 from statsmodels.formula.api import ols
 from statsmodels.stats.multicomp import pairwise_tukeyhsd
+from statsmodels.graphics.factorplots import interaction_plot
 
 #Création du dataframe pandas en lisant le csv avec tab comme séparateur
 data = pd.read_csv("data/ANOVA/Elisa_HIV.csv", sep='\t')
@@ -134,3 +135,28 @@ print("Anova 2 :", aov_table)
 
 #Nous concluons que les runs ont, comme les lots, une influence sur 
 # la moyenne tout comme l'interaction entre eux 
+
+fig, ax = plt.subplots(figsize=(10, 6))
+
+# 3. Création du graphique d'interaction
+# x       : La variable en abscisse (ici les Runs)
+# trace   : La variable qui définit les lignes (ici les Lots)
+# response: La variable mesurée (l'Absorbance / Optical Density)
+interaction_plot(x=run, 
+                 trace=lot, 
+                 response=optical_density, 
+                 colors=['red', 'blue', 'green', 'orange', 'purple'], 
+                 markers=['D', '^', 'o', 's', 'x'], # Des formes différentes pour bien distinguer (Losange, Triangle...)
+                 ms=10, # Taille des marqueurs
+                 ax=ax)
+
+# 4. Esthétique (Titres et Grille)
+plt.title('Graphique d\'Interaction : Effet du Lot et du Run sur l\'Absorbance', fontsize=14)
+plt.xlabel('Run', fontsize=12)
+plt.ylabel('Absorbance Moyenne', fontsize=12)
+plt.legend(title='Numéro de Lot', bbox_to_anchor=(1.05, 1), loc='upper left') # Légende sur le côté
+plt.grid(True, linestyle='--', alpha=0.5)
+plt.tight_layout() # Pour éviter que la légende soit coupée
+
+# 5. Sauvegarde et Affichage
+plt.show()
